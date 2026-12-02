@@ -1,0 +1,398 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --fonte: "Lora", Georgia, serif;
+  --fundo: #000000;      /* tela preta da introdução */
+  --papel: #fffbec;      /* fundo creme da linha do tempo */
+  --tinta: #111111;
+  --cinza: #d9d9d9;
+  --texto: #f1ece1;
+
+  /* medidas da linha do tempo (desktop) */
+  --w: clamp(150px, 20vw, 270px);  /* largura da foto */
+  --dist: 120px;                   /* distância foto -> linha central */
+  --ti: 36px;                      /* início do tracinho a partir da linha */
+  --tw: 46px;                      /* comprimento do tracinho */
+}
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  min-height: 100vh;
+}
+
+body.travado {
+  overflow: hidden;
+}
+
+/* ---------- INTRO ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  z-index: 10;
+  touch-action: none;
+  transition: opacity 1.1s ease;
+}
+
+#intro.some {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tela {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.tela.ativa {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tela p {
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.botoes {
+  display: flex;
+  gap: 38px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--texto);
+  background: transparent;
+  border: 2px solid var(--texto);
+  border-radius: 999px;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, left 0.3s ease, top 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--texto);
+  color: var(--fundo);
+}
+
+#texto-final {
+  opacity: 0;
+  transition: opacity 1s ease;
+  font-size: 1.4rem;
+}
+
+#texto-final.visivel {
+  opacity: 1;
+}
+
+/* ---------- TIMELINE ---------- */
+#timeline.escondido {
+  display: none;
+}
+
+.corpo {
+  position: relative;
+  padding: 18vh 0 16vh;
+  overflow: hidden;
+}
+
+/* linha vertical central (desenhada conforme a rolagem) */
+.linha-central {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--tinta);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* título do ano, em cima da linha */
+.ano {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 16vh 0 4vh;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.ano:first-of-type {
+  margin-top: 0;
+}
+
+.ano span {
+  display: inline-block;
+  background: var(--papel);
+  padding: 8px 26px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.ano.visivel span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* momento: foto + tracinho + legenda */
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14vh;
+}
+
+.item.dir {
+  margin-top: -6vh;
+}
+
+.ano + .item {
+  margin-top: 8vh;
+}
+
+.bloco {
+  grid-row: 1;
+  width: var(--w);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.item.esq .bloco {
+  grid-column: 1;
+  justify-self: end;
+  margin-right: var(--dist);
+  transform: translateX(-40px);
+}
+
+.item.dir .bloco {
+  grid-column: 2;
+  justify-self: start;
+  margin-left: var(--dist);
+  transform: translateX(40px);
+}
+
+.item.visivel .bloco {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.bloco img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--cinza);
+}
+
+.data {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.legenda {
+  margin-top: 6px;
+  min-height: 3.2em;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.legenda.digitando::after {
+  content: "|";
+  margin-left: 2px;
+  animation: piscar 0.7s infinite;
+}
+
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+
+/* tracinho que liga a foto à linha */
+.tick {
+  position: absolute;
+  height: 3px;
+  width: var(--tw);
+  background: var(--tinta);
+  transform: scaleX(0);
+  transition: transform 0.5s ease 0.15s;
+}
+
+.item.esq .tick {
+  right: calc(50% + var(--ti));
+  top: 30%;
+  transform-origin: right center;
+}
+
+.item.dir .tick {
+  left: calc(50% + var(--ti));
+  top: 55%;
+  transform-origin: left center;
+}
+
+.item.visivel .tick {
+  transform: scaleX(1);
+}
+
+/* ---------- CENA FINAL (degradê do site para a foto) ---------- */
+.cena-final {
+  position: relative;
+  height: 135vh;
+  overflow: hidden;
+  background: var(--papel);
+}
+
+.final-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* degradê: começa na cor do site e vai sumindo até a foto aparecer inteira */
+.final-degrade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 251, 236, 1)    0%,
+    rgba(255, 251, 236, 0.96) 8%,
+    rgba(255, 251, 236, 0.85) 16%,
+    rgba(255, 251, 236, 0.65) 25%,
+    rgba(255, 251, 236, 0.4)  34%,
+    rgba(255, 251, 236, 0.18) 43%,
+    rgba(255, 251, 236, 0.05) 50%,
+    rgba(255, 251, 236, 0)    55%
+  );
+}
+
+.final-vinheta {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 17, 14, 0.9) 0%, rgba(7, 17, 14, 0) 55%);
+}
+
+.final-texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7vh;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  color: var(--texto);
+  font-size: clamp(1rem, 2.6vw, 1.4rem);
+  font-style: normal;
+  line-height: 1.7;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.final-texto.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- CONTROLES ---------- */
+.controle {
+  position: fixed;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--tinta);
+  background: rgba(255, 251, 236, 0.85);
+  color: var(--tinta);
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 5;
+}
+
+#btn-som  { right: 20px; }
+#btn-auto { right: 76px; }
+
+.controle.mudo {
+  opacity: 0.45;
+}
+
+#btn-som.mudo {
+  text-decoration: line-through;
+}
+
+.controle.escondido {
+  display: none;
+}
+
+/* ---------- CELULAR ---------- */
+@media (max-width: 600px) {
+  :root {
+    --w: 36vw;
+    --dist: 40px;
+    --ti: 10px;
+    --tw: 22px;
+  }
+
+  .botoes { gap: 22px; }
+  .legenda { font-size: 0.85rem; }
+  .item.dir { margin-top: -4vh; }
+  .controle { width: 42px; height: 42px; }
+  #btn-auto { right: 70px; }
+}
+
+/* ---------- CORAÇÕES DA INTRODUÇÃO ---------- */
+.coracao {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  pointer-events: none;
+  font-size: var(--s);
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 77, 109, 0.55);
+  transform: translate(-50%, -50%);
+  animation: subir var(--d) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes subir {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% - var(--dy))) scale(1.1) rotate(var(--r));
+  }
+}

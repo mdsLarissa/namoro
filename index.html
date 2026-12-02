@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <link rel="icon" href="fotos/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="travado">
+
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
+  <!-- INTRODUÇÃO -->
+  <section id="intro">
+
+    <div class="tela ativa" id="tela1">
+      <p>Você me ama?</p>
+      <div class="botoes">
+        <button class="btn" id="sim1">Sim</button>
+        <button class="btn fugitivo">Não</button>
+      </div>
+    </div>
+
+    <div class="tela" id="tela2">
+      <p>Muito?</p>
+      <div class="botoes">
+        <button class="btn" id="sim2">Sim</button>
+        <button class="btn fugitivo">Não</button>
+      </div>
+    </div>
+
+    <div class="tela" id="tela3">
+      <p id="texto-final"></p>
+    </div>
+
+  </section>
+
+  <!-- LINHA DO TEMPO -->
+  <main id="timeline" class="escondido"></main>
+
+  <button id="btn-auto" class="controle escondido" aria-label="Pausar ou retomar a rolagem automática">⏸</button>
+  <button id="btn-som" class="controle escondido" aria-label="Pausar ou tocar música">♪</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
